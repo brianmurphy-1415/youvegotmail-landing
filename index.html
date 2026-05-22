@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You've Got Mail! — A Gift Dad Will Actually Read</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F5F0E8;
+    --paper-light: #FBF8F2;
+    --paper-dark: #E8E0D3;
+    --ink: #3D2B1F;
+    --ink-light: #6B5A4E;
+    --ink-muted: #9B8A7E;
+    --accent: #1B4D2E;
+    --accent-light: #2D6B42;
+    --border: #D4C9B8;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  /* Typography */
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  h1 { font-size: clamp(42px, 8vw, 72px); }
+  h2 { font-size: clamp(28px, 5vw, 42px); }
+  h3 { font-size: clamp(20px, 3vw, 26px); }
+
+  /* Layout */
+  .container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 96px 0;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--paper-light);
+    background: var(--accent);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-light);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 160px;
+    padding-bottom: 96px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(27, 77, 46, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 30%, rgba(212, 201, 184, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 {
+    max-width: 700px;
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+
+  .hero-subtitle {
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--ink-light);
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--paper-light);
+    background: var(--accent);
+    border: none;
+    padding: 16px 40px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover {
+    background: var(--accent-light);
+    transform: translateY(-1px);
+  }
+
+  .hero-cta:active {
+    transform: translateY(0);
+  }
+
+  .hero-note {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  /* How it works */
+  .how-it-works {
+    background: var(--paper-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .how-it-works h2 {
+    margin-bottom: 56px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .step {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+
+  .step-body h3 {
+    margin-bottom: 8px;
+  }
+
+  .step-body p {
+    color: var(--ink-light);
+    font-size: 18px;
+    max-width: 540px;
+  }
+
+  /* Story sample */
+  .story-sample {
+    position: relative;
+  }
+
+  .story-sample h2 {
+    margin-bottom: 48px;
+  }
+
+  .letter-card {
+    background: var(--paper-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 48px 40px;
+    max-width: 720px;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(61, 43, 31, 0.06);
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 50px;
+    opacity: 0.15;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--accent),
+      var(--accent) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+    border-radius: 2px;
+  }
+
+  .letter-card p {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .letter-card .letter-signoff {
+    margin-top: 24px;
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--ink-light);
+    font-style: normal;
+  }
+
+  .letter-card .letter-note {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 16px;
+    color: var(--ink-muted);
+    font-style: normal;
+    font-family: 'Crimson Text', Georgia, serif;
+  }
+
+  /* Pricing */
+  .pricing {
+    background: var(--paper-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pricing h2 {
+    margin-bottom: 16px;
+  }
+
+  .pricing-subtitle {
+    font-size: 18px;
+    color: var(--ink-light);
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+
+  .pricing-card {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 40px;
+    max-width: 480px;
+  }
+
+  .pricing-card h3 {
+    margin-bottom: 8px;
+  }
+
+  .pricing-card .what-you-get {
+    color: var(--ink-light);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .pricing-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .pricing-option {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .pricing-option .price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .pricing-option .period {
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .pricing-option .savings {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(27, 77, 46, 0.08);
+    padding: 2px 10px;
+    border-radius: 99px;
+    margin-top: 6px;
+  }
+
+  .pricing-card .features {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-bottom: 28px;
+  }
+
+  .pricing-card .features li {
+    padding: 6px 0;
+    font-size: 16px;
+    color: var(--ink-light);
+  }
+
+  .pricing-card .features li::before {
+    content: '✉ ';
+    color: var(--accent);
+  }
+
+  /* Gift CTA */
+  .gift-cta {
+    text-align: center;
+  }
+
+  .gift-cta h2 {
+    margin-bottom: 12px;
+  }
+
+  .gift-cta .urgency {
+    font-size: 18px;
+    color: var(--ink-light);
+    margin-bottom: 40px;
+  }
+
+  .gift-cta .urgency strong {
+    color: var(--accent);
+  }
+
+  .gift-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--paper-light);
+    background: var(--accent);
+    border: none;
+    padding: 20px 48px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(27, 77, 46, 0.25);
+  }
+
+  .gift-button:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(27, 77, 46, 0.3);
+  }
+
+  .gift-button:active {
+    transform: translateY(0);
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px 0;
+    font-size: 15px;
+    color: var(--ink-muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a {
+    color: var(--ink-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* CTA click handler */
+  .cta-link {
+    cursor: pointer;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    section {
+      padding: 64px 0;
+    }
+
+    .hero {
+      padding-top: 128px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+    }
+
+    .hero-cta {
+      font-size: 18px;
+      padding: 14px 32px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .step {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+    }
+
+    .letter-card {
+      padding: 32px 24px;
+    }
+
+    .letter-card p {
+      font-size: 18px;
+    }
+
+    .pricing-card {
+      padding: 28px 24px;
+    }
+
+    .pricing-row {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pricing-option .price {
+      font-size: 28px;
+    }
+
+    .gift-button {
+      font-size: 20px;
+      padding: 16px 32px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .steps {
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .container {
+      padding: 0 16px;
+    }
+
+    .nav-inner {
+      padding: 0 16px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+    }
+
+    body {
+      font-size: 16px;
+    }
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">You've Got Mail!</a>
+    <a href="#gift" class="nav-cta">Gift a Subscription</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-badge">A gift for Dad</p>
+    <h1>Give him something he'll actually read.</h1>
+    <p class="hero-subtitle">
+      Twice a month, a physical letter arrives in his mailbox — a story from the summers, the music, the moments he remembers best.
+    </p>
+    <a href="#gift" class="hero-cta">Gift This Subscription →</a>
+    <p class="hero-note">Just in time for Father's Day. Gift by June 15.</p>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="container">
+    <p class="section-label">How it works</p>
+    <h2>Three steps to the best gift he'll get all year.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-body">
+          <h3>You choose the plan.</h3>
+          <p>One simple subscription — $29/month or $299/year. Cancel anytime. We handle everything else.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-body">
+          <h3>We write the stories.</h3>
+          <p>Every two weeks, a new letter arrives in his mailbox. Warm, nostalgic fiction set in the 1960s through 1980s — the eras he lived, the moments he remembers.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-body">
+          <h3>He gets something worth opening.</h3>
+          <p>Not a bill. Not junk mail. A real letter, on real paper, with a story that takes him back. That's it. That's the gift.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-sample">
+  <div class="container">
+    <p class="section-label">A taste of what he'll receive</p>
+    <h2>Every letter reads like this.</h2>
+    <div class="letter-card">
+      <p>Dear Jim,</p>
+      <p>Do you remember the summer of '72? How the ice cream truck came down Maple at exactly 3:15, its melody cutting through the July heat like a promise — and Tommy always beat you to the curb even though you swore you were faster?</p>
+      <p>I found an old photograph last week, the two of you barefoot on the pavement, Rocket Pops dripping onto the sidewalk, squinting into the sun like you had all the time in the world.</p>
+      <p>Do you remember what we talked about that summer? I do. We talked about everything. We talked like it mattered.</p>
+      <p>And it did.</p>
+      <p class="letter-signoff">Your old friend</p>
+      <p class="letter-note">
+        This is a preview of the kind of story your dad will receive twice a month. Each letter is a complete, standalone piece of nostalgic fiction — no cliffhangers, no pressure to keep up. Just a warm story in the mail, written for someone who lived it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-label">Pricing</p>
+    <h2>One plan. One great gift.</h2>
+    <p class="pricing-subtitle">No tiers, no upsells, no complicated choices. Just a thoughtful subscription your dad will actually look forward to.</p>
+    <div class="pricing-card">
+      <h3>You've Got Mail!</h3>
+      <p class="what-you-get">2 physical letters per month, mailed directly to your dad's address.</p>
+      <div class="pricing-row">
+        <div class="pricing-option">
+          <div class="price">$29</div>
+          <div class="period">per month</div>
+        </div>
+        <div class="pricing-option">
+          <div class="price">$299</div>
+          <div class="period">per year</div>
+          <span class="savings">Save $49</span>
+        </div>
+      </div>
+      <ul class="features">
+        <li>2 handcrafted letters each month</li>
+        <li>Stories set in the 1960s–1980s</li>
+        <li>Written for seniors who love real mail</li>
+        <li>Pause or cancel anytime</li>
+        <li>Beautiful, tactile paper stock</li>
+      </ul>
+      <a href="#gift" class="hero-cta" style="width:100%;justify-content:center;">Gift This Subscription →</a>
+    </div>
+  </div>
+</section>
+
+<section class="gift-cta" id="gift">
+  <div class="container">
+    <p class="section-label">Ready to give the gift?</p>
+    <h2>This Father's Day, send him back.</h2>
+    <p class="urgency">Gift by <strong>June 15</strong> and his first letter arrives before Father's Day.</p>
+    <a href="#" class="gift-button cta-link" onclick="alert('Thank you for your interest! We\\'re launching soon. Leave your email and we\\'ll let you know the moment subscriptions open.'); return false;">
+      ✉ Gift This Subscription
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>You've Got Mail! · Nostalgic fiction delivered to the ones you love.</p>
+    <p style="margin-top:8px;"><a href="mailto:hello@youvegotmail.com">hello@youvegotmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
